@@ -1,6 +1,6 @@
 {
   "type": "scalar.function",
-  "description": "Evaluates the market viability of a startup idea, producing a score from 0 (no viable market) to 1 (exceptional market opportunity). Assesses five dimensions: Market Size and Growth, Customer Pain Intensity, Willingness to Pay, Market Timing, and Market Accessibility. Accepts text descriptions, images (pitch decks), audio pitches, video demos, or composite inputs combining multiple formats.",
+  "description": "Evaluates market viability of startup ideas (0-1 score). Assesses five dimensions: Market Size, Customer Pain, Willingness to Pay, Market Timing, and Market Accessibility. Accepts text, images, audio, or video inputs.",
   "input_schema": {
     "type": "object",
     "description": "A startup idea to evaluate for market viability.",
