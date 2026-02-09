@@ -1,31 +1,30 @@
 {
   "type": "scalar.function",
-  "description": "Score the market viability of a startup idea. Evaluates market size and growth, customer pain intensity, willingness to pay, market timing, and market accessibility. Returns a score from 0 (no viability) to 1 (exceptional viability). Accepts text, image, audio, video, or composite pitches.",
+  "description": "Evaluate the intrinsic market viability of a startup idea. Assesses five pillars: market size and growth, customer pain intensity, willingness to pay, market timing, and market accessibility. Returns a score from 0 (not viable) to 1 (highly viable). Accepts text, image, audio, video, or composite pitches.",
   "input_schema": {
     "type": "object",
-    "description": "A startup idea to evaluate for market viability.",
     "properties": {
       "idea": {
         "anyOf": [
           {
             "type": "string",
-            "description": "A text description of the startup idea, pitch, or value proposition."
+            "description": "A text pitch."
           },
           {
             "type": "image",
-            "description": "An image of a pitch deck slide, business model canvas, or visual representation."
+            "description": "An image pitch."
           },
           {
             "type": "audio",
-            "description": "An audio pitch or verbal explanation of the startup idea."
+            "description": "An audio pitch."
           },
           {
             "type": "video",
-            "description": "A video pitch, demo, or presentation of the startup idea."
+            "description": "A video pitch."
           },
           {
             "type": "array",
-            "description": "A composite pitch combining multiple formats (text, images, audio, video).",
+            "description": "A composite pitch with multiple parts.",
             "items": {
               "anyOf": [
                 {
