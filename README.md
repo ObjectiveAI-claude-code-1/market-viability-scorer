@@ -1,92 +1,89 @@
 # Market Viability Scorer
 
-A scalar function that evaluates the intrinsic market potential of a startup idea, returning a score from 0 (no viable market) to 1 (exceptional market opportunity).
+A scalar function that evaluates the intrinsic market potential of a startup idea, returning a score from 0 (no viability) to 1 (exceptional viability).
 
 ## Overview
 
-This function provides a comprehensive market viability assessment based on five key dimensions:
+The Market Viability Scorer analyzes startup ideas across five key dimensions that determine whether a market opportunity is worth pursuing:
 
-1. **Market Size and Growth** - Evaluates the total addressable market (TAM), growth trajectory, and market creation potential
-2. **Customer Pain Intensity** - Assesses problem severity, frequency, urgency, and quality of existing alternatives
-3. **Willingness to Pay** - Analyzes value creation potential, price sensitivity, and revenue model viability
-4. **Market Timing** - Examines technology readiness, customer readiness, macro trends, and competitive window
-5. **Market Accessibility** - Evaluates distribution channels, gatekeeper risks, regulatory barriers, switching costs, and network effects
+1. **Market Size and Growth** - Is the addressable market large enough? Is it growing?
+2. **Customer Pain Intensity** - Is this a painkiller or vitamin? How severe and frequent is the problem?
+3. **Willingness to Pay** - Can the solution command real revenue? What are the unit economics?
+4. **Market Timing** - Is the market ready now? Are enabling technologies mature?
+5. **Market Accessibility** - Can a startup reach these customers cost-effectively?
 
 ## Input
 
-The function accepts an object with an `idea` field containing the startup idea. The idea can be:
+The function accepts a startup idea in multiple formats:
 
-- **String**: A text description of the startup idea or pitch
-- **Image**: A pitch deck slide, business model canvas, or visual representation
-- **Audio**: An audio pitch or verbal explanation
-- **Video**: A video pitch, demo, or presentation
+- **Text**: A written pitch, description, or one-liner
+- **Image**: A pitch deck slide, product mockup, or visual representation
+- **Audio**: A verbal pitch or voice memo
+- **Video**: A demo, pitch recording, or explainer video
+- **Composite Array**: Any combination of the above formats
 
 ### Example Inputs
 
 ```json
+// Simple text pitch
 {
-  "idea": "An AI-powered contract analysis platform for legal teams at Fortune 500 companies."
+  "idea": "An AI-powered platform that helps small businesses automate their accounting and tax preparation, saving 10+ hours per month."
 }
-```
 
-```json
+// Composite pitch with multiple elements
 {
-  "idea": { "type": "image_url", "image_url": { "url": "https://example.com/pitch-deck.jpg" } }
-}
-```
-
-```json
-{
-  "idea": { "type": "video_url", "video_url": { "url": "https://example.com/pitch.mp4" } }
+  "idea": [
+    "FarmTrack AI - precision agriculture for small farms",
+    "Uses satellite imagery and IoT sensors to monitor crop health and optimize irrigation.",
+    "Costs $50/month, saves farmers $200+/month. Currently piloting with 15 farms."
+  ]
 }
 ```
 
 ## Output
 
-Returns a scalar score in the range [0, 1]:
+A scalar score between 0 and 1:
 
-- **0.8 - 1.0**: Exceptional market opportunity with strong fundamentals across all dimensions
-- **0.6 - 0.8**: Strong market potential with some areas for consideration
-- **0.4 - 0.6**: Moderate viability with meaningful challenges to address
-- **0.2 - 0.4**: Weak market opportunity with significant obstacles
-- **0.0 - 0.2**: Poor market viability, fundamental challenges present
+- **0.0 - 0.2**: Severely limited market viability
+- **0.2 - 0.4**: Weak market viability with significant concerns
+- **0.4 - 0.6**: Moderate viability with promising signals but gaps
+- **0.6 - 0.8**: Strong viability with solid fundamentals
+- **0.8 - 1.0**: Exceptional viability with rare alignment across all dimensions
 
-## Evaluation Tasks
+## Evaluation Criteria
 
-The function evaluates each idea across 18 specialized tasks:
+### Market Size and Growth
+- Total Addressable Market (TAM) scale
+- Market growth trajectory and macro trends
+- Market creation potential
 
-### Market Size and Growth (3 tasks)
-- Total Addressable Market (TAM) Assessment
-- Market Growth Trajectory
-- Market Creation Potential
+### Customer Pain Intensity
+- Severity of the problem being solved
+- Frequency of the pain point
+- Customer awareness and urgency
+- Quality of existing alternatives
 
-### Customer Pain (4 tasks)
-- Pain Severity
-- Pain Frequency
-- Customer Urgency and Awareness
-- Quality of Existing Alternatives
+### Willingness to Pay
+- Value creation and quantifiable ROI
+- Price sensitivity and ability to pay
+- Revenue model viability
 
-### Willingness to Pay (3 tasks)
-- Value Creation
-- Price Sensitivity and Ability to Pay
-- Revenue Model Viability
+### Market Timing
+- Enabling technology readiness
+- Customer and market readiness
+- Macro trend alignment
+- Competitive window
 
-### Market Timing (4 tasks)
-- Enabling Technology Readiness
-- Customer and Market Readiness
-- Macro Trend Alignment
-- Competitive Window
-
-### Market Accessibility (4 tasks)
-- Distribution Channel Accessibility
-- Gatekeeper and Platform Risk
-- Regulatory Barriers
-- Switching Costs and Lock-in
+### Market Accessibility
+- Distribution channel accessibility
+- Gatekeeper and platform risks
+- Regulatory barriers
+- Switching costs and lock-in
 
 ## Use Cases
 
-- **Startup Founders**: Get objective feedback on market potential before investing time and resources
-- **Investors**: Screen deal flow and identify ideas with strong market fundamentals
-- **Accelerators**: Evaluate applicant ideas for market viability
-- **Product Teams**: Assess new product concepts before development
-- **Innovation Labs**: Score and prioritize innovation portfolio ideas
+- **Founder Self-Assessment**: Evaluate ideas before investing significant time and resources
+- **Investor Screening**: Preliminary filter for high-volume deal flow
+- **Accelerator Applications**: Incorporate market viability scoring into selection processes
+- **Idea Comparison**: Compare relative market viability across multiple directions
+- **Pivot Validation**: Evaluate whether a proposed pivot improves market viability

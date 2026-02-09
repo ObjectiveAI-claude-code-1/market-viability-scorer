@@ -1,330 +1,190 @@
-# Market Viability Scorer: A Philosophy of Evaluating Startup Potential
+# Market Viability Scorer: A Philosophical and Technical Essay
 
 ## Introduction
 
-The Market Viability Scorer is an ObjectiveAI scalar function designed to evaluate the intrinsic market potential of a single startup idea. It produces a score between 0 and 1, where 1.0 represents an exceptional market opportunity and 0.0 indicates no viable market exists. This essay explores the philosophical foundations, evaluation dimensions, and nuanced considerations that must guide this function's development.
+The Market Viability Scorer is a scalar function designed to evaluate the intrinsic market potential of a startup idea. Unlike subjective assessments that vary wildly based on the evaluator's background, biases, or mood, this function seeks to provide a consistent, principled measurement of whether an idea has the fundamental characteristics required for commercial success.
 
-The challenge of evaluating market viability is fundamentally different from evaluating humor or creative expression. Where joke evaluation deals in subjective human responses, market viability assessment attempts to predict future economic reality. Yet both share a common truth: they require decomposing a complex, seemingly holistic judgment into constituent dimensions that can be systematically evaluated.
+At its core, this function answers a deceptively simple question: *Does this idea have a viable market?* But within that question lies a labyrinth of interconnected considerations—market dynamics, human psychology, economic forces, timing, and accessibility—each of which must be carefully decomposed and evaluated.
 
-## Purpose and Philosophy
+## The Nature of Market Viability
 
-### Why Market Viability Matters
+Market viability is not a binary property but a spectrum. An idea does not simply "have" or "lack" market viability; rather, it possesses varying degrees of market fitness across multiple dimensions. A truly viable market opportunity exists at the intersection of several conditions:
 
-Every year, thousands of startups fail not because of bad execution, poor teams, or insufficient funding—but because they targeted markets that could never support their ambitions. The graveyard of startups is filled with brilliantly executed solutions to problems nobody had, or problems too small to sustain a business.
+1. **Enough people must have the problem** (market size)
+2. **The problem must hurt enough** (pain intensity)
+3. **People must be willing to pay to solve it** (willingness to pay)
+4. **The timing must be right** (market readiness)
+5. **A startup must be able to reach these people** (accessibility)
 
-Market viability is the foundation upon which all other startup success is built. A mediocre team attacking an exceptional market will often outperform an exceptional team attacking a mediocre market. As the investor adage goes: "Markets that don't exist don't care how smart you are."
+The absence of any one of these conditions can doom even the most elegant solution. A brilliant product for a tiny market is a hobby, not a business. A solution to a mild inconvenience rarely commands meaningful revenue. A product ahead of its time may be technically superior yet commercially irrelevant.
 
-This function serves as an early filter—a first-pass sanity check that can help founders, investors, and accelerators quickly assess whether an idea warrants deeper investigation. It is not meant to replace human judgment but to augment it, providing a consistent, rigorous framework for market assessment.
+## Input: The Startup Idea
 
-### The Limits of Prediction
+The function accepts a startup idea in multiple modalities, recognizing that founders communicate their visions in diverse ways:
 
-We must acknowledge a fundamental epistemological humility: predicting market success is inherently uncertain. Many of today's most valuable companies were initially dismissed as having no viable market. Airbnb ("strangers won't stay in strangers' homes"), Uber ("why would anyone need this when taxis exist"), and countless others defied expert predictions.
+- **Text**: A written pitch, description, or one-liner capturing the essence of the idea
+- **Image**: A visual representation—perhaps a product mockup, market diagram, or pitch deck slide
+- **Audio**: A verbal pitch, podcast-style explanation, or voice memo
+- **Video**: A demo, pitch recording, or explainer video
+- **Composite**: Any combination of the above, allowing for rich, multi-layered presentations
 
-This function therefore does not predict success—it evaluates the *apparent* market opportunity based on the information presented. It assesses viability as currently visible, not the revolutionary potential that may lie beneath a contrarian surface. A low score does not mean an idea is bad; it means the case for market viability is not clearly made.
+This multimodal flexibility is essential because the quality and completeness of an idea's presentation varies. Some founders think in visuals; others in narratives. The function must extract the essential market signals regardless of format.
 
-## Input Specification
+## Output: The Scalar Score
 
-### The Nature of Startup Ideas
+The output is a single number in the range [0, 1], representing the overall market viability of the idea. This scalar distills the multidimensional evaluation into an actionable signal:
 
-A startup idea can be expressed in many forms. It might be:
+- **0.0 - 0.2**: Severely limited market viability. Critical deficiencies across multiple dimensions.
+- **0.2 - 0.4**: Weak market viability. Significant concerns that would require substantial pivoting.
+- **0.4 - 0.6**: Moderate market viability. Some promising signals but notable gaps.
+- **0.6 - 0.8**: Strong market viability. Solid fundamentals with room for optimization.
+- **0.8 - 1.0**: Exceptional market viability. Rare confluence of favorable market conditions.
 
-- **A text pitch**: A paragraph or page describing the problem and solution
-- **A pitch deck slide**: A visual representation of the value proposition
-- **An audio pitch**: A verbal explanation, perhaps from a pitch competition
-- **A video demo**: A walkthrough of a product or prototype
-- **A composite**: Multiple elements combined to tell a complete story
-
-The function must handle all these modalities, extracting the essential information needed for evaluation: What problem is being solved? For whom? How? Why now? How will customers be reached?
-
-### Information Asymmetry and Inference
-
-Often, startup pitches leave critical information implicit. A function evaluating market viability must be prepared to:
-
-1. **Infer the missing**: If a pitch doesn't explicitly state market size, the function must estimate based on the described customer and problem
-2. **Acknowledge uncertainty**: When critical information is absent, the evaluation should reflect this uncertainty
-3. **Evaluate what's presented**: The function assesses the idea *as presented*, not the idea the founder might have in their head
-
-This creates an interesting secondary dimension: a pitch that clearly articulates market opportunity will score higher not just because the market is good, but because the founder understands and can communicate market dynamics.
-
-## The Five Dimensions of Market Viability
+## The Five Pillars of Market Viability
 
 ### 1. Market Size and Growth
 
-#### The Core Question
-Is the addressable market large enough to build a venture-scale business, and is it expanding?
+The first pillar examines the fundamental question: *Is there a market worth pursuing?*
 
-#### What This Dimension Measures
+**Total Addressable Market (TAM)**: What is the theoretical maximum market for this solution if every possible customer adopted it? TAM matters not because startups capture it entirely, but because it signals the upper bound of opportunity and provides headroom for growth.
 
-**Total Addressable Market (TAM)**: The maximum possible revenue if the company captured 100% of the market. While no company achieves this, TAM indicates the theoretical ceiling.
+**Serviceable Addressable Market (SAM)**: Within the TAM, what portion could this specific startup realistically serve given its approach, technology, and positioning? SAM is where strategy meets opportunity.
 
-**Serviceable Addressable Market (SAM)**: The portion of TAM that the company could realistically serve given its business model, geography, and go-to-market approach.
+**Serviceable Obtainable Market (SOM)**: In the near term, what slice of the SAM can the startup actually capture? This is the grounded reality check.
 
-**Serviceable Obtainable Market (SOM)**: The realistic near-term market share the company could capture.
+**Growth Trajectory**: A $100M stagnant market differs fundamentally from a $50M market growing at 30% annually. Growth indicates tailwinds—increasing awareness of the problem, expanding customer bases, or evolving behaviors that favor adoption.
 
-**Growth Trajectory**: Is the market expanding, stable, or contracting? A $1B market growing 40% annually is often more attractive than a $10B market declining 5% annually.
-
-#### Nuanced Considerations
-
-- **Creating new markets**: Some of the best ideas create markets that don't yet exist. This makes them appear to have "no market" when in fact they have unlimited potential. Evaluate whether the idea could *create* demand, not just capture existing demand.
-
-- **Market aggregation**: Some ideas aggregate fragmented spending into a new category. The "market" may not exist as currently measured, but the spending does.
-
-- **Winner-take-all dynamics**: In some markets, being #1 is everything (social networks, marketplaces). In others, many profitable players can coexist (restaurants, consulting). The required market share for success varies.
-
-- **Venture scale vs. viable business**: A $50M market could support an excellent small business but not a venture-backed startup expecting $1B+ outcomes. The function should score for venture viability, not just business viability.
-
-#### Scoring Principles
-
-**High scores (0.8-1.0)**: Large, clearly defined market with strong growth. Multiple billions in TAM with double-digit growth rates. Clear path from niche to expansion.
-
-**Medium scores (0.4-0.7)**: Moderate market size or unclear size with reasonable growth. Potentially sufficient for venture scale if well-executed. Some questions about ceiling.
-
-**Low scores (0.0-0.3)**: Small, niche, or shrinking markets. Difficult to see path to venture-scale outcomes. Market may support a business but not a high-growth startup.
+**Scoring Considerations**:
+- Does the idea target a market measured in billions, millions, or thousands?
+- Is the market expanding, stable, or contracting?
+- Are there secular trends (demographic, technological, regulatory) accelerating growth?
+- Is the market fragmented (opportunity) or consolidated (barrier)?
 
 ### 2. Customer Pain Intensity
 
-#### The Core Question
-Is this solving a problem so acute that customers will urgently seek and pay for a solution?
+The second pillar probes the depth of the problem being solved. This is perhaps the most critical dimension because it determines urgency, prioritization, and ultimately, purchasing behavior.
 
-#### The Painkiller vs. Vitamin Framework
+**The Painkiller vs. Vitamin Distinction**: Is this solution a painkiller—something customers desperately need to stop an active, acute pain? Or is it a vitamin—something that provides vague, diffuse benefits but doesn't address urgent suffering?
 
-The classic distinction in startup evaluation:
+Painkillers sell themselves. Customers actively seek them out, accept higher prices, tolerate imperfection, and exhibit fierce loyalty. Vitamins require constant marketing, compete on price, and face high churn.
 
-**Painkillers** solve urgent, acute problems. The customer is actively seeking solutions, has budget allocated, and will pay premium prices. Examples: Cybersecurity for companies after a breach, payroll software (you *must* pay employees), emergency repairs.
+**Frequency of Pain**: How often does the customer experience this problem? Daily pain creates habitual engagement. Yearly pain creates sporadic consideration. The ideal is high frequency, high intensity—a problem encountered often and felt deeply.
 
-**Vitamins** are nice-to-have improvements. The customer might benefit but won't die without it. Examples: Productivity tools, most entertainment, optimization software.
+**Magnitude of Impact**: What is the consequence of not solving this problem? Does it cost customers significant money, time, reputation, or peace of mind? The greater the stakes, the more viable the market.
 
-The best startups often start as painkillers and become vitamins (or vice versa). Slack started as a painkiller for distributed team communication and became a vitamin/habit.
+**Current Alternatives**: What do customers do today? If they suffer in silence, the pain may not be severe enough. If they use inadequate workarounds, there's opportunity. If they use expensive, clunky, or frustrating solutions, the door is open for disruption.
 
-#### Dimensions of Pain
-
-**Severity**: How bad is the problem? Does it cause financial loss, legal liability, physical harm, emotional distress, or existential risk?
-
-**Frequency**: How often does the customer experience this pain? Daily problems trump annual ones. Chronic beats acute for recurring revenue.
-
-**Awareness**: Does the customer *know* they have this problem? Latent pain is still pain, but the sales cycle will be longer.
-
-**Urgency**: How soon does the problem need solving? "Must solve this quarter" beats "should fix eventually."
-
-**Alternatives**: How are customers solving this today? Bad alternatives suggest opportunity; good alternatives suggest the pain isn't that severe.
-
-#### The "Hair on Fire" Test
-
-Imagine your target customer's hair is on fire. They're running down the street with their head ablaze. Will they stop to buy what you're selling?
-
-- If you're selling fire extinguishers, absolutely.
-- If you're selling a slightly better smartphone, probably not.
-
-The function must assess where on this spectrum the idea falls.
-
-#### Scoring Principles
-
-**High scores (0.8-1.0)**: Clear, urgent pain. Customers actively seeking solutions. Problem causes significant loss or risk. Existing solutions are clearly inadequate.
-
-**Medium scores (0.4-0.7)**: Real pain but moderate urgency. Customers acknowledge the problem but aren't desperately seeking solutions. Some reasonable alternatives exist.
-
-**Low scores (0.0-0.3)**: Nice-to-have. Customers not actively seeking solutions. Problem is mild or infrequent. Many good alternatives already exist.
+**Scoring Considerations**:
+- Would customers describe this problem using words like "frustrating," "painful," "urgent," or "critical"?
+- Do customers actively seek solutions, or must they be educated about the problem?
+- What is the cost of inaction (financial, emotional, operational)?
+- How frequently does the customer encounter this problem?
+- Are existing solutions deeply unsatisfying?
 
 ### 3. Willingness to Pay
 
-#### The Core Question
-Can this solution command a price that supports a sustainable, scalable business?
+The third pillar addresses the economic foundation: *Can this solution command real revenue?*
 
-#### The Economics of Value Capture
+A million users provide no value if none will pay. Conversely, a thousand customers paying substantial sums can build a substantial business. Willingness to pay is the bridge between problem and profit.
 
-A solution might solve a real problem in a large market, but if customers won't pay—or can't pay enough—the business fails. Willingness to pay is where value creation meets value capture.
+**Price Sensitivity Analysis**: How sensitive are target customers to price changes? Price-sensitive markets (e.g., consumer apps, commoditized services) face brutal competition and thin margins. Price-insensitive markets (e.g., enterprise security, medical devices) can support premium pricing.
 
-**Value Created vs. Value Captured**: A solution might save customers $100, but if competitors offer similar solutions for $5, you can only charge $10. The function must assess not just the value created but the *capturable* value.
+**Value-to-Price Ratio**: Does the solution deliver obvious, quantifiable value that exceeds its price? The best products have a 10x value ratio—delivering $10 of perceived value for every $1 charged. This ratio creates enthusiastic buyers and low sales friction.
 
-**Ability to Pay**: Some customer segments have real problems but no budget. Consumers are price-sensitive in ways enterprises are not. Government has budget but bureaucratic procurement. Ability constrains willingness.
+**Budget Existence**: Do customers have an existing budget for this category? Products that fit existing budgets (e.g., "we already spend $50K on marketing software") face an easier sale than those requiring new budget creation.
 
-**Price Elasticity**: How does demand change with price? Some products can command premium pricing; others are commoditized. The function should assess pricing power.
+**Switching Costs and Lock-in**: Are there natural reasons for customers to stay once acquired? High switching costs improve unit economics and reduce churn, making the market more attractive.
 
-#### Revenue Model Considerations
+**Monetization Model Fit**: Does the natural monetization model (subscription, transaction, licensing, advertising) align with customer expectations and behavior patterns?
 
-Different business models capture value differently:
-
-- **SaaS**: Recurring revenue, but requires ongoing value delivery
-- **Transactional**: Pay per use, but revenue less predictable
-- **Advertising**: Free to users, but requires massive scale
-- **Marketplace**: Takes percentage, but must balance both sides
-- **Hardware**: Upfront revenue, but harder to iterate
-
-The function should assess whether the implied business model can capture sufficient value.
-
-#### Anchoring and Comparison
-
-Willingness to pay is relative:
-- What do customers pay for alternatives?
-- What do they pay in adjacent categories?
-- What is the value of their time saved?
-- What is the cost of the problem unsolved?
-
-#### Scoring Principles
-
-**High scores (0.8-1.0)**: Clear willingness to pay. Comparable solutions command high prices. Value created vastly exceeds likely price. Strong pricing power.
-
-**Medium scores (0.4-0.7)**: Customers would pay, but price sensitivity exists. Competitive pressure on pricing. Value captured is modest relative to value created.
-
-**Low scores (0.0-0.3)**: Customers expect free or very low prices. Heavy competition commoditizes the offering. Target customers have limited ability to pay.
+**Scoring Considerations**:
+- Can you articulate a clear, credible pricing strategy?
+- Do comparable solutions command meaningful prices?
+- Is the value proposition quantifiable (e.g., "saves 10 hours/week," "reduces costs by 40%")?
+- Would customers describe the solution as "worth it" or "expensive"?
+- Is there precedent for customers paying for this category of solution?
 
 ### 4. Market Timing
 
-#### The Core Question
-Is the market ready for this solution now, and is the window of opportunity open?
+The fourth pillar examines temporal fit: *Is the market ready now?*
 
-#### Why Timing Matters
+Many ideas fail not because they're wrong, but because they're early. Being five years early is indistinguishable from being wrong, except that it costs more. Timing is the difference between pioneers (who get arrows in their backs) and settlers (who build empires).
 
-Being too early is indistinguishable from being wrong. Many failed startups were simply ahead of their time:
-- Webvan in 1999 (online grocery delivery, 20 years early)
-- General Magic in 1990s (smartphone concepts, 15 years early)
-- Electric cars in the 1990s (technology not ready)
+**Enabling Technologies**: Has the necessary technological infrastructure matured? The smartphone enabled Uber; cloud computing enabled SaaS; AI enables the current wave of automation. Ideas that depend on nonexistent infrastructure are premature.
 
-Conversely, being too late means fighting established competitors with network effects, brand recognition, and economies of scale.
+**Customer Readiness**: Have customers evolved to be ready for this solution? Behavioral change is slow. Customers need to be educated, have the right devices, have developed relevant habits, and be psychologically primed for adoption.
 
-#### Dimensions of Timing
+**Regulatory Environment**: Does the regulatory landscape permit or encourage this solution? Regulation can be a barrier (fintech, healthcare) or an enabler (sustainability requirements, privacy laws creating demand for compliance solutions).
 
-**Enabling Technologies**: Are the necessary technologies mature and affordable? Cloud computing enabled SaaS. Smartphones enabled mobile apps. AI/ML enables new categories today.
+**Competitive Landscape**: Is the market greenfield, moderately contested, or saturated? Early markets lack competition but also lack validation. Mature markets have proven demand but entrenched incumbents.
 
-**Infrastructure Readiness**: Is supporting infrastructure in place? Mobile payments require smartphones and banking APIs. Autonomous vehicles require sensor costs to fall and regulations to adapt.
+**Cultural and Social Readiness**: Has society shifted to accept this type of solution? Attitudes toward privacy, sustainability, remote work, mental health, and countless other domains evolve over time. Solutions aligned with cultural momentum have tailwinds.
 
-**Consumer/Enterprise Readiness**: Are customers ready to adopt? Some technologies require behavior change. Early requires education; later benefits from established expectations.
-
-**Regulatory Environment**: Are regulations permissive or prohibitive? Fintech requires regulatory clarity. Healthcare has compliance requirements. Some markets are opening; others are closing.
-
-**Competitive Window**: Is there space for a new entrant? Too early means market not ready; too late means incumbents dominate.
-
-#### Riding Waves
-
-The best timing catches a wave of change:
-- Demographic shifts (aging population, Gen Z coming of age)
-- Technology transitions (cloud, mobile, AI)
-- Regulatory changes (new data privacy laws, deregulation)
-- Economic shifts (remote work, sustainability focus)
-- Cultural shifts (gig economy acceptance, health consciousness)
-
-#### Scoring Principles
-
-**High scores (0.8-1.0)**: Perfect timing. Enabling technologies just reached maturity. Market clearly ready. Regulatory environment favorable. Clear wave to ride.
-
-**Medium scores (0.4-0.7)**: Reasonable timing with some questions. Technologies mostly ready but some gaps. Market emerging but not fully established. Some regulatory uncertainty.
-
-**Low scores (0.0-0.3)**: Poor timing. Technologies not mature or too mature (commoditized). Market not ready or already captured. Regulatory barriers significant.
+**Scoring Considerations**:
+- Why is now the right time for this idea?
+- What has changed in the past 2-3 years to make this possible or necessary?
+- Have similar ideas failed before? Why would this time be different?
+- Are enabling technologies mature and affordable?
+- Is there evidence of growing customer awareness or demand?
 
 ### 5. Market Accessibility
 
-#### The Core Question
-Can a startup realistically reach, acquire, and serve these customers?
+The fifth pillar addresses go-to-market feasibility: *Can a startup actually reach these customers?*
 
-#### The Go-to-Market Challenge
+A vast, underserved market means nothing if it's unreachable. Some markets are locked behind gatekeepers, fragmented across geographies, or prohibitively expensive to acquire.
 
-A large market filled with paying customers who urgently need your solution is worthless if you can't reach them. Market accessibility assesses the practical challenges of customer acquisition and service delivery.
+**Customer Acquisition Channels**: Are there clear, scalable, cost-effective channels to reach target customers? Digital channels (SEO, paid ads, social media) work for some segments; enterprise sales, partnerships, or community-building work for others.
 
-**Distribution Channels**: How will customers find and buy this product?
-- Organic/SEO: Long timeline, requires content investment
-- Paid acquisition: Requires capital, CAC must justify LTV
-- Sales teams: Expensive, but necessary for enterprise
-- Partnerships: Depends on partner alignment
-- Viral/word-of-mouth: Best but hardest to engineer
+**Customer Acquisition Cost (CAC)**: How much will it cost to acquire each customer? CAC must be recoverable through customer lifetime value (LTV) with acceptable payback periods. High-CAC markets require substantial capital.
 
-**Customer Acquisition Cost (CAC) Dynamics**: Can the startup acquire customers profitably?
-- High CAC markets favor well-funded incumbents
-- Low CAC markets may be more competitive but accessible
-- CAC must be recoverable within reasonable timeframe
+**Sales Cycle Length**: How long does it take to close a customer? Long sales cycles (common in enterprise) tie up capital and slow growth. Short cycles enable rapid iteration and compounding.
 
-#### Gatekeepers and Barriers
+**Market Concentration vs. Fragmentation**: Is the market concentrated (few large customers) or fragmented (many small customers)? Concentrated markets offer efficient sales but dangerous customer dependency. Fragmented markets require scalable acquisition but reduce single-customer risk.
 
-**Platform Dependencies**: Does reaching customers require approval from gatekeepers?
-- App stores (Apple, Google) can reject or change rules
-- Social platforms can change algorithms
-- AWS/cloud providers could become competitors
+**Network Effects and Virality**: Are there natural mechanisms for customers to attract other customers? Network effects, word-of-mouth, and inherent virality reduce CAC and accelerate growth.
 
-**Regulatory Barriers**: Do regulations limit market access?
-- Healthcare requires FDA approval, HIPAA compliance
-- Financial services requires licenses
-- Some markets require local presence or partnerships
+**Incumbent Entrenchment**: How deeply rooted are existing solutions? Switching costs, integrations, and organizational inertia create barriers that startups must overcome.
 
-**Incumbent Lock-in**: Are customers locked into existing solutions?
-- Switching costs (data migration, retraining)
-- Contracts (multi-year enterprise agreements)
-- Integration (embedded in workflows)
+**Scoring Considerations**:
+- How would you find and reach your first 100 customers?
+- Are there communities, publications, or events where target customers congregate?
+- What is a realistic CAC, and how does it compare to expected LTV?
+- Do customers talk to each other about solutions in this category?
+- Is the buying process simple or complex (number of stakeholders, approval processes)?
 
-**Network Effects and Chicken-and-Egg**: Does the product require critical mass to be useful?
-- Marketplaces need buyers and sellers
-- Social networks need existing users
-- Communication tools need counterparties
+## Holistic Evaluation Philosophy
 
-#### Scoring Principles
+The five pillars are not independent; they form an interconnected system. A huge market (Pillar 1) with no willingness to pay (Pillar 3) fails. Intense pain (Pillar 2) in an inaccessible market (Pillar 5) fails. Perfect timing (Pillar 4) without sufficient market size (Pillar 1) produces a niche business at best.
 
-**High scores (0.8-1.0)**: Clear path to customers. Multiple viable acquisition channels. Low switching costs. Minimal regulatory barriers. No problematic gatekeepers.
+The function must therefore evaluate not only each pillar in isolation but also their interaction. An idea that scores moderately across all pillars may be more viable than one that scores exceptionally on one pillar but poorly on others.
 
-**Medium scores (0.4-0.7)**: Reachable but challenging. Some barriers exist but seem surmountable. Reasonable CAC dynamics. Some switching costs or regulatory requirements.
+## The Challenge of Incomplete Information
 
-**Low scores (0.0-0.3)**: Customers hard to reach. Heavy gatekeeper control. Significant regulatory barriers. High switching costs. Chicken-and-egg problems without clear solution.
+Startup ideas, especially at early stages, are often presented with incomplete information. A one-sentence pitch cannot contain all the nuance of a full business plan. The function must:
 
-## Synthesizing the Dimensions
+1. **Extract maximum signal from limited input**: Find the core claims and assumptions embedded in even terse descriptions
+2. **Penalize appropriately but not excessively**: Ideas with sparse information should score lower on confidence but not be arbitrarily punished
+3. **Focus on intrinsic market characteristics**: Evaluate the market opportunity itself, not the founder's execution capability or the quality of the pitch
 
-### The Composite Score
+## Use Cases
 
-Each dimension contributes to overall market viability, but not equally:
+### Primary Use Cases
 
-**Market Size and Growth**: Foundation. Without sufficient market, nothing else matters.
+1. **Founder Self-Assessment**: Entrepreneurs can evaluate their ideas before investing significant time and resources, identifying weak points to address
+2. **Investor Screening**: VCs and angels can use the score as a preliminary filter in high-volume deal flow
+3. **Accelerator Applications**: Programs can incorporate market viability scoring into their selection processes
+4. **Idea Comparison**: When choosing between multiple directions, founders can compare relative market viability
 
-**Customer Pain Intensity**: Drives demand. Intense pain creates urgency and willingness to act.
+### Secondary Use Cases
 
-**Willingness to Pay**: Enables sustainability. Without adequate revenue potential, the business fails.
-
-**Market Timing**: Multiplier. Good timing amplifies everything; bad timing negates everything.
-
-**Market Accessibility**: Enables capture. An inaccessible market is theoretically large but practically zero.
-
-### Dimension Interactions
-
-The dimensions are not independent:
-
-- **High pain + high willingness to pay**: Obvious fit. Customers in pain are usually willing to pay.
-- **Large market + low accessibility**: Misleading. A large inaccessible market is effectively small.
-- **Perfect timing + small market**: May indicate a market about to explode... or a niche that will stay niche.
-- **Low pain + high timing**: May indicate a vitamin riding a wave—could work if the wave is strong enough.
-
-The function must evaluate each dimension independently while recognizing that the whole is more than the sum of parts.
-
-### Calibration Considerations
-
-What should a score of 0.5 mean? We propose:
-
-- **0.9-1.0**: Exceptional opportunity. Clear, large, growing market with urgent customer need, strong pricing power, perfect timing, and accessible customers. Rare.
-- **0.7-0.9**: Strong opportunity. Most dimensions favorable with perhaps one area of concern. Worth pursuing with clear conviction.
-- **0.5-0.7**: Moderate opportunity. Real potential but significant questions in one or more dimensions. Worth exploring but requires validation.
-- **0.3-0.5**: Weak opportunity. Multiple dimensions concerning. May work but odds are against. Requires either strong conviction or pivot.
-- **0.0-0.3**: Poor opportunity. Fundamental market challenges. Would not recommend pursuing in current form.
-
-## Use Cases and Applications
-
-### Investor Screening
-
-Investors reviewing hundreds of pitches need quick initial filters. This function provides consistent first-pass evaluation, flagging ideas that warrant deeper diligence and those that should be declined quickly.
-
-### Founder Self-Assessment
-
-Before investing months or years of life into an idea, founders can stress-test their market thesis. A low score should prompt either deeper market research or a pivot before resources are committed.
-
-### Accelerator Applications
-
-Accelerators evaluating cohort applicants can use this function as one input among many—complementing team assessment, product evaluation, and interview performance.
-
-### Idea Generation Feedback
-
-Teams brainstorming new ideas can quickly evaluate candidates, focusing creative energy on ideas with stronger market foundations.
-
-### Pitch Improvement
-
-By understanding which dimensions are weak, founders can strengthen their pitch—either by doing more market research or by better articulating existing understanding.
+1. **Educational Tool**: Teaching entrepreneurs to think systematically about market factors
+2. **Pivot Validation**: Evaluating whether a proposed pivot improves or weakens market viability
+3. **Market Research Synthesis**: Distilling extensive research into an actionable signal
 
 ## Conclusion
 
-The Market Viability Scorer attempts to systematize what experienced investors and entrepreneurs do intuitively: quickly assess whether an idea has the market fundamentals to succeed. By decomposing market viability into five distinct dimensions—Market Size and Growth, Customer Pain Intensity, Willingness to Pay, Market Timing, and Market Accessibility—the function provides a rigorous, consistent framework for evaluation.
+The Market Viability Scorer distills decades of accumulated wisdom about what makes markets attractive into a systematic evaluation framework. It is not a crystal ball—execution, team, timing, and luck all play roles that no function can fully capture. But it provides a rigorous, consistent lens through which to view the market opportunity itself.
 
-This is not a prediction of success. Execution, team, product quality, competition, luck, and countless other factors determine outcomes. But market viability is a necessary (if not sufficient) condition for startup success. By evaluating this foundation systematically, we hope to help founders, investors, and innovators make better decisions about where to focus their energy and resources.
+By decomposing market viability into its constituent elements—size, pain, willingness to pay, timing, and accessibility—and evaluating each through carefully designed prompts, the function brings objectivity and structure to what has traditionally been gut instinct and pattern matching.
 
-The function embodies a philosophy: that market assessment, while inherently uncertain, can be made more rigorous; that decomposition into dimensions enables clearer thinking; and that explicit evaluation criteria beat implicit intuition for consistency and fairness. In a world where most startups fail, and many fail for preventable reasons, even marginal improvements in early-stage evaluation can have profound impact.
+The ultimate goal is not to replace human judgment but to augment it: to ensure that the fundamental market questions have been asked and answered before founders and investors commit precious resources to uncertain ventures.

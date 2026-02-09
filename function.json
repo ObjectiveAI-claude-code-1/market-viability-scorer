@@ -1,6 +1,6 @@
 {
   "type": "scalar.function",
-  "description": "Evaluates market viability of startup ideas (0-1 score). Assesses five dimensions: Market Size, Customer Pain, Willingness to Pay, Market Timing, and Market Accessibility. Accepts text, images, audio, or video inputs.",
+  "description": "Score the market viability of a startup idea. Evaluates market size and growth, customer pain intensity, willingness to pay, market timing, and market accessibility. Returns a score from 0 (no viability) to 1 (exceptional viability). Accepts text, image, audio, video, or composite pitches.",
   "input_schema": {
     "type": "object",
     "description": "A startup idea to evaluate for market viability.",
@@ -22,6 +22,26 @@
           {
             "type": "video",
             "description": "A video pitch, demo, or presentation of the startup idea."
+          },
+          {
+            "type": "array",
+            "description": "A composite pitch combining multiple formats (text, images, audio, video).",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "image"
+                },
+                {
+                  "type": "audio"
+                },
+                {
+                  "type": "video"
+                }
+              ]
+            }
           }
         ]
       }
@@ -46,7 +66,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -101,7 +121,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -156,7 +176,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -205,7 +225,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -260,7 +280,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -315,7 +335,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -370,7 +390,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -425,7 +445,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -480,7 +500,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -535,7 +555,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -590,7 +610,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -645,7 +665,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -700,7 +720,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -755,7 +775,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -810,7 +830,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -865,7 +885,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -920,7 +940,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
@@ -975,7 +995,7 @@
         {
           "role": "user",
           "content": {
-            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else [input['idea']]"
+            "$starlark": "[{'type': 'text', 'text': input['idea']}] if type(input['idea']) == 'string' else ([{'type': 'text', 'text': x} if type(x) == 'string' else x for x in input['idea']] if type(input['idea']) == 'list' else [input['idea']])"
           }
         }
       ],
